@@ -87,6 +87,7 @@ education:
     bullets:
       - "Suuntautuminen: kyberturvallisuus ja verkkoinfrastruktuuri"
       - "Vahvimmat opintokokonaisuudet: Linux, Tietoverkot, Kyberturvallisuus, Tietokannat, Skriptaaminen — kaikki arvosanalla 5/5"
+      - "Tietoturvateknologiat-labrat: OPNsense-palomuuri ja IPS, Linux-DMZ (Rocky Linux, web-palvelin, SSH, TLS), lokien keräys ja hälytyssäännöt Elastic SIEMillä, TLS-liikenteen purku ja analysointi Wiresharkissa"
   - role: "Elektroniikka-asentaja, ICT-perustutkinto"
     date: "2020 – 2023"
     organisation: "Gradia Jyväskylä"
@@ -124,6 +125,7 @@ skills:
       - "Burp Suite"
       - "Wireshark"
       - "SQLMap"
+      - "Elastic SIEM"
   infrastructure:
     highlighted:
       - "Linux"
@@ -137,6 +139,8 @@ skills:
       - "Windows Server"
       - "OSI-malli"
       - "Lähiverkon suunnittelu"
+      - "OPNsense"
+      - "Palomuurit & IPS"
       - "Samba"
       - "VirtualBox"
       - "FOG"
@@ -157,6 +161,7 @@ skills:
       - "PowerShell"
       - "HTML/CSS"
       - "Git"
+      - "Pandas & scikit-learn"
       - "SQF (VBS4)"
 
 projects:

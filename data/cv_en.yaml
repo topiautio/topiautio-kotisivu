@@ -87,6 +87,7 @@ education:
     bullets:
       - "Specialisation: cybersecurity and network infrastructure"
       - "Strongest courses: Linux, Computer Networks, Cybersecurity, Databases and Scripting, all graded 5/5"
+      - "Security Technologies labs: OPNsense firewall and IPS, Linux DMZ (Rocky Linux, web server, SSH, TLS), log collection and alert rules in Elastic SIEM, TLS traffic decryption and analysis in Wireshark"
   - role: "Electronics Technician, Vocational Qualification in ICT"
     date: "2020 – 2023"
     organisation: "Gradia Jyväskylä"
@@ -124,6 +125,7 @@ skills:
       - "Burp Suite"
       - "Wireshark"
       - "SQLMap"
+      - "Elastic SIEM"
   infrastructure:
     highlighted:
       - "Linux"
@@ -137,6 +139,8 @@ skills:
       - "Windows Server"
       - "OSI model"
       - "LAN design"
+      - "OPNsense"
+      - "Firewalls & IPS"
       - "Samba"
       - "VirtualBox"
       - "FOG"
@@ -157,6 +161,7 @@ skills:
       - "PowerShell"
       - "HTML/CSS"
       - "Git"
+      - "Pandas & scikit-learn"
       - "SQF (VBS4)"
 
 projects:
