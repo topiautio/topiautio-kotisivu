@@ -13,6 +13,7 @@ keywords:
   - Cloudflare
   - Cloudflare Pages
   - GitHub Pages
+  - Tuta
   - Proton Mail
   - DNS
   - DNSSEC
@@ -28,9 +29,9 @@ Kokonaisuus koostuu neljästä palasta:
 | Verkkotunnus | Webbikettu | 19,95 €/v |
 | Nimipalvelu (DNS) | Cloudflare | ilmainen |
 | Kotisivu | Cloudflare Pages *(alkujaan GitHub Pages)* | ilmainen |
-| Sähköposti | Proton Mail | 7,99 €/kk (Ultimate) |
+| Sähköposti | Tuta *(alkujaan Proton Mail)* | 36 €/v |
 
-> **Päivitys 11/2026:** Siirsin sivuston julkaisun myöhemmin GitHub Pagesista Cloudflare Pagesiin HTTP-tietoturvaotsakkeiden vuoksi. Alkuperäinen käyttöönotto GitHub Pagesilla on silti täysin toimiva ja säilytetty alla; siirrosta kerron tarkemmin artikkelin lopussa.
+> **Päivitys 11–12/2026:** Siirsin myöhemmin sivuston julkaisun GitHub Pagesista Cloudflare Pagesiin HTTP-tietoturvaotsakkeiden vuoksi ja vaihdoin sähköpostin Proton Mailista Tutaan säästösyistä (36 €/v). Alkuperäinen käyttöönotto on silti täysin toimiva ja säilytetty alla; vaihdoista kerron lyhyesti artikkelin lopussa.
 
 ## 1. Verkkotunnus
 
@@ -125,11 +126,13 @@ Kun vastauksen otsakkeessa näkyy `ad`-lippu (authenticated data), resolveri on 
 
 Yksi asia kannattaa muistaa: jos nimipalvelimet joskus vaihtuvat pois Cloudflaresta, DS-tietue pitää poistaa rekisteristä ennen vaihtoa. Muuten validoivat resolverit hylkäävät domainin vastaukset, eikä sivu tai sähköposti toimi.
 
-## 7. Päivitys: siirto Cloudflare Pagesiin ja HTTP-tietoturvaotsakkeet
+## 7. Päivitys: Cloudflare Pages ja vaihto Tutaan
 
 Marraskuussa 2026 siirsin itse sivuston julkaisun GitHub Pagesista [Cloudflare Pagesiin](https://pages.cloudflare.com/). Syy oli käytännöllinen: GitHub Pagesissa omia HTTP-vastausotsakkeita ei voi määritellä. Sivulla oli jo tiukka Content-Security-Policy HTML:n `<meta>`-tagissa, mutta esimerkiksi `frame-ancestors 'none'`, HSTS (`Strict-Transport-Security`), `X-Content-Type-Options: nosniff` ja `Permissions-Policy` vaativat oikeat HTTP-otsakkeet.
 
-Cloudflare Pages lukee nämä suoraan julkaisun juuren `_headers`-tiedostosta, jonka Hugo generoi nyt suoraan samasta `config.toml`-asetuksesta kuin sivujen CSP-meta-tagin. Julkaisu kulkee edelleen GitHub Actionsin läpi: jokaisessa muutoksessa tarkistetaan sisäiset linkit, CSP-yhteensopivuus ja saavutettavuus (WCAG 2 AA), ja vasta vihreän tarkistuksen jälkeen GitHub Actions julkaisee `public/`-hakemiston Wranglerilla Cloudflare Pagesiin. Samalla osoite, sähköposti (Proton Mail) ja DNSSEC pysyivät täysin ennallaan — juuri tästä syystä oma verkkotunnus kannattaa.
+Cloudflare Pages lukee nämä suoraan julkaisun juuren `_headers`-tiedostosta, jonka Hugo generoi nyt suoraan samasta `config.toml`-asetuksesta kuin sivujen CSP-meta-tagin. Julkaisu kulkee edelleen GitHub Actionsin läpi: jokaisessa muutoksessa tarkistetaan sisäiset linkit, CSP-yhteensopivuus ja saavutettavuus (WCAG 2 AA), ja vasta vihreän tarkistuksen jälkeen GitHub Actions julkaisee `public/`-hakemiston Wranglerilla Cloudflare Pagesiin.
+
+Myös sähköpostipalvelu vaihtui säästösyistä Proton Mailista [Tutaan](https://tuta.com/). En tarvinnut Protonin Ultimate-paketin muita ominaisuuksia sähköpostin lisäksi, ja Tuta maksaa vain 36 € vuodessa. Vaihto onnistui helposti Tutan ohjeiden mukaan päivittämällä Cloudflaren DNS-tietueet (MX, SPF, DKIM ja vahvistus). Osoite `topi@topiautio.fi` ja DNSSEC pysyivät täysin ennallaan — juuri tästä syystä oma verkkotunnus kannattaa.
 
 ## Ylläpito
 
@@ -145,6 +148,6 @@ Valintani eivät ole ainoita oikeita. Jokaiselle palalle on vaihtoehtoja:
 
 - **Verkkotunnus:** välittäjiä on paljon. Jos haluat .fi-päätteen, aloita [Traficomin listasta](https://www.traficom.fi/fi/fi-verkkotunnukset/fi-verkkotunnuksen-hakeminen-ja-kayttaminen/etsi-verkkotunnusvalittaja). Tarkista, että nimipalvelimet saa vaihtaa itse.
 - **Kotisivu:** GitHub Pagesin sijaan [Cloudflare Pages](https://pages.cloudflare.com/), [Netlify](https://www.netlify.com/) tai [Vercel](https://vercel.com/). Kaikissa on ilmainen taso pienelle staattiselle sivulle.
-- **Sähköposti:** Protonin sijaan esimerkiksi [Tuta](https://tuta.com/). Sähköpostipalvelimen voi periaatteessa hostata itsekin, mutta silloin vastuu toimitettavuudesta ja tietoturvasta on kokonaan omasi.
+- **Sähköposti:** [Tutan](https://tuta.com/) tai [Proton Mailin](https://proton.me/mail) lisäksi vaihtoehtoja on paljon, esimerkiksi Fastmail. Sähköpostipalvelimen voi periaatteessa hostata itsekin, mutta silloin vastuu toimitettavuudesta ja tietoturvasta on kokonaan omasi.
 
 Kun verkkotunnus on oma, mikään näistä valinnoista ei ole lopullinen. Palvelua voi vaihtaa muuttamalla DNS-tietueita, ja osoite pysyy samana.
