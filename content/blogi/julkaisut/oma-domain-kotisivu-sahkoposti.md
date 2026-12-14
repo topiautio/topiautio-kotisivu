@@ -1,15 +1,17 @@
 ---
 title: "Oma domain, kotisivu ja sähköposti: näin pystytin topiautio.fi:n"
 date: 2026-10-13
+lastmod: 2026-12-14
 draft: false
 slug: "oma-domain-kotisivu-sahkoposti"
-description: "Miten hankin .fi-verkkotunnuksen, ohjasin sen Cloudflaren kautta GitHub Pagesiin ja Proton Mailiin, ja mitä kokonaisuus maksaa."
-summary: "Oma verkkotunnus, kotisivu ja sähköposti ilman palvelimen ylläpitoa. Tässä mitä tein, mitä se maksaa ja mitä vaihtoehtoja on."
-readingTime: "8 min luku"
+description: "Miten hankin .fi-verkkotunnuksen, ohjasin sen Cloudflaren kautta kotisivulle ja Proton Mailiin, siirsin julkaisun Cloudflare Pagesiin ja mitä kokonaisuus maksaa."
+summary: "Oma verkkotunnus, kotisivu ja sähköposti ilman palvelimen ylläpitoa. Tässä mitä tein, mitä se maksaa ja miksi siirryin myöhemmin Cloudflare Pagesiin."
+readingTime: "9 min luku"
 keywords:
   - verkkotunnus
   - .fi-domain
   - Cloudflare
+  - Cloudflare Pages
   - GitHub Pages
   - Proton Mail
   - DNS
@@ -25,8 +27,10 @@ Kokonaisuus koostuu neljästä palasta:
 | --- | --- | --- |
 | Verkkotunnus | Webbikettu | 19,95 €/v |
 | Nimipalvelu (DNS) | Cloudflare | ilmainen |
-| Kotisivu | GitHub Pages | ilmainen |
+| Kotisivu | Cloudflare Pages *(alkujaan GitHub Pages)* | ilmainen |
 | Sähköposti | Proton Mail | 7,99 €/kk (Ultimate) |
+
+> **Päivitys 11/2026:** Siirsin sivuston julkaisun myöhemmin GitHub Pagesista Cloudflare Pagesiin HTTP-tietoturvaotsakkeiden vuoksi. Alkuperäinen käyttöönotto GitHub Pagesilla on silti täysin toimiva ja säilytetty alla; siirrosta kerron tarkemmin artikkelin lopussa.
 
 ## 1. Verkkotunnus
 
@@ -121,11 +125,17 @@ Kun vastauksen otsakkeessa näkyy `ad`-lippu (authenticated data), resolveri on 
 
 Yksi asia kannattaa muistaa: jos nimipalvelimet joskus vaihtuvat pois Cloudflaresta, DS-tietue pitää poistaa rekisteristä ennen vaihtoa. Muuten validoivat resolverit hylkäävät domainin vastaukset, eikä sivu tai sähköposti toimi.
 
+## 7. Päivitys: siirto Cloudflare Pagesiin ja HTTP-tietoturvaotsakkeet
+
+Marraskuussa 2026 siirsin itse sivuston julkaisun GitHub Pagesista [Cloudflare Pagesiin](https://pages.cloudflare.com/). Syy oli käytännöllinen: GitHub Pagesissa omia HTTP-vastausotsakkeita ei voi määritellä. Sivulla oli jo tiukka Content-Security-Policy HTML:n `<meta>`-tagissa, mutta esimerkiksi `frame-ancestors 'none'`, HSTS (`Strict-Transport-Security`), `X-Content-Type-Options: nosniff` ja `Permissions-Policy` vaativat oikeat HTTP-otsakkeet.
+
+Cloudflare Pages lukee nämä suoraan julkaisun juuren `_headers`-tiedostosta, jonka Hugo generoi nyt suoraan samasta `config.toml`-asetuksesta kuin sivujen CSP-meta-tagin. Julkaisu kulkee edelleen GitHub Actionsin läpi: jokaisessa muutoksessa tarkistetaan sisäiset linkit, CSP-yhteensopivuus ja saavutettavuus (WCAG 2 AA), ja vasta vihreän tarkistuksen jälkeen GitHub Actions julkaisee `public/`-hakemiston Wranglerilla Cloudflare Pagesiin. Samalla osoite, sähköposti (Proton Mail) ja DNSSEC pysyivät täysin ennallaan — juuri tästä syystä oma verkkotunnus kannattaa.
+
 ## Ylläpito
 
 Tämä oli minulle koko jutun paras puoli: ylläpidettävää ei käytännössä ole. Ei palvelinta, jota päivittää, eikä tietokantaa. Ainoa pakollinen kulu on verkkotunnus, 19,95 € vuodessa.
 
-Sivua muokatessani teen muutokset ja pushaan ne GitHubiin. GitHub Pages ja Cloudflare hoitavat loput, ja muutos näkyy sivulla parissa minuutissa.
+Sivua muokatessani teen muutokset ja pushaan ne GitHubiin. GitHub Actions ja Cloudflare Pages hoitavat loput, ja muutos näkyy sivulla parissa minuutissa.
 
 Koodin kirjoitan Codexin tai Claude Coden avulla, joista maksan noin 23 € kuussa. Pidän koodin kirjoittamista käsin todella tylsänä. Minua kiinnostaa enemmän järjestelmien ja kokonaisuuksien suunnittelu: mitä palveluja käytetään, miten ne liittyvät toisiinsa ja missä kohtaa jokin voi mennä rikki.
 

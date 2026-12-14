@@ -73,12 +73,12 @@
                     <article>
                         <p class="skill-number">02</p>
                         <h3>Tietoverkot</h3>
-                        <p>DNS, DHCP, lähiverkot, reititys, Tailscale ja käytännön vianmääritys.</p>
+                        <p>DNS, DHCP, VLAN (802.1Q), OSPF, OPNsense, VyOS, Tailscale ja käytännön vianmääritys.</p>
                     </article>
                     <article>
                         <p class="skill-number">03</p>
                         <h3>Kyberturvallisuus</h3>
-                        <p>TryHackMe Top 2 %, Nmap, Wireshark, Burp Suite ja penetraatiotestauksen perusteet.</p>
+                        <p>TryHackMe Top 2 %, Suricata IDS/IPS, Elastic SIEM, ModSecurity WAF, Nmap, Wireshark ja Burp Suite.</p>
                     </article>
                 </div>
             </section>
@@ -104,11 +104,27 @@
                             <ul class="tag-list">
                                 <li>TrueNAS</li><li>Docker</li><li>Tailscale</li><li>Samba</li>
                             </ul>
+                            <a class="card-link" href="{{ relref . "/blogi/julkaisut/kotipalvelin-ja-kotiverkko" }}">Lue toteutuksesta <span aria-hidden="true">→</span></a>
                         </div>
                         <figure class="project-media">
                             <img src="{{ "kuvat/truenas-hallintanakyma.webp" | relURL }}" width="540" height="605" loading="lazy" decoding="async" alt="TrueNAS-palvelimen hallintanäkymä: Community-versio 25.10, ylläoloaika 54 vuorokautta, suoritin Intel N100 ja keskimääräinen suoritinkuorma 15 %.">
                         </figure>
                         {{ partial "kotiverkko-kaavio.html" . }}
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-meta">
+                            <span>TIETOTURVA / VERKOT</span>
+                            <span>JAMK · ARVOSANA 5/5</span>
+                        </div>
+                        <div class="project-body">
+                            <h3>Tietoturva- ja verkkolaboratorio</h3>
+                            <p>Rakensin ja testasin OPNsense-pohjaisen WAN/LAN/DMZ/SIEM-ympäristön: oma CA ja mTLS-asiakasvarmenteet, lokien keräys Elastic SIEMiin, ModSecurity WAF, Squid-proxy, SSH-honeypot sekä Suricata IDS/IPS. Reititys- ja kytkentäpuolella VyOS, VLAN (802.1Q), STP, OSPF, NAT ja IPv6 Dual-Stack.</p>
+                            <ul class="tag-list">
+                                <li>OPNsense</li><li>Suricata IDS/IPS</li><li>Elastic SIEM</li><li>ModSecurity WAF</li><li>PKI / mTLS</li><li>VyOS / OSPF</li>
+                            </ul>
+                            <a class="card-link" href="{{ relref . "/blogi/julkaisut/tietoturvateknologiat-laboratorio" }}">Lue laboratoriosta <span aria-hidden="true">→</span></a>
+                        </div>
                     </article>
 
                     <article class="project-card">
@@ -122,6 +138,7 @@
                             <ul class="tag-list">
                                 <li>Linux</li><li>Windows Server</li><li>AD</li><li>DNS / DHCP</li><li>FOG</li>
                             </ul>
+                            <a class="card-link" href="{{ "cv/" | relURL }}">Katso rooli CV:ssä <span aria-hidden="true">→</span></a>
                         </div>
                     </article>
 
@@ -150,9 +167,9 @@
                         </div>
                         <div class="project-body">
                             <h3>Tämä sivusto ja oma domain</h3>
-                            <p>Tein sivuston alun perin web-kehityksen kurssilla ja kirjoitin sen myöhemmin kokonaan uudelleen Hugolla tekoälyn avustamana. Julkaisen sen GitHub Pagesissa omalla .fi-verkkotunnuksella. Nimipalvelu on Cloudflarella DNSSEC- ja IPv6-tuella, ja sähköposti kulkee Proton Mailin kautta SPF-, DKIM- ja DMARC-tietueilla. Sivu ei lataa mitään ulkopuolisilta palvelimilta, joten se toimii tiukalla Content-Security-Policyllä. Jokainen muutos kulkee CI:n läpi: linkit, CSP ja saavutettavuus (WCAG 2 AA) tarkistetaan ennen julkaisua.</p>
+                            <p>Tein sivuston alun perin web-kehityksen kurssilla ja kirjoitin sen myöhemmin kokonaan uudelleen Hugolla tekoälyn avustamana. Julkaisen sen Cloudflare Pagesissa GitHub Actionsin kautta omalla .fi-verkkotunnuksella, ja HTTP-tietoturvaotsakkeet (CSP, HSTS, X-Frame-Options) tulevat julkaisun _headers-tiedostosta. Nimipalvelu on Cloudflarella DNSSEC- ja IPv6-tuella, ja sähköposti kulkee Proton Mailin kautta SPF-, DKIM- ja DMARC-tietueilla. Sivu ei lataa mitään ulkopuolisilta palvelimilta, ja jokainen muutos kulkee CI:n läpi: linkit, CSP ja saavutettavuus (WCAG 2 AA) tarkistetaan ennen julkaisua.</p>
                             <ul class="tag-list">
-                                <li>Hugo</li><li>GitHub Actions</li><li>DNSSEC</li><li>CSP</li><li>security.txt</li><li>WCAG</li>
+                                <li>Hugo</li><li>Cloudflare Pages</li><li>GitHub Actions</li><li>DNSSEC</li><li>CSP</li><li>security.txt</li><li>WCAG</li>
                             </ul>
                             <div class="card-links">
                                 <a class="card-link" href="{{ relref . "/blogi/julkaisut/oma-domain-kotisivu-sahkoposti" }}">Lue miten se tehtiin <span aria-hidden="true">→</span></a>
@@ -160,7 +177,7 @@
                             </div>
                         </div>
                         <figure class="project-media">
-                            <img src="{{ "kuvat/cloudflare-dns-tietueet.webp" | relURL }}" width="680" height="761" loading="lazy" decoding="async" alt="Cloudflaren DNS-tietueet topiautio.fi-verkkotunnukselle: GitHub Pagesin A- ja AAAA-tietueet sekä Proton Mailin DKIM-, MX-, DMARC- ja SPF-tietueet.">
+                            <img src="{{ "kuvat/cloudflare-dns-tietueet.webp" | relURL }}" width="680" height="761" loading="lazy" decoding="async" alt="Cloudflaren DNS-tietueet topiautio.fi-verkkotunnukselle alkuperäisen käyttöönoton ajalta: verkkosivun A- ja AAAA-tietueet sekä Proton Mailin DKIM-, MX-, DMARC- ja SPF-tietueet.">
                         </figure>
                     </article>
                 </div>

@@ -7,11 +7,14 @@
    on*-tapahtumankäsittelijöitä, joita Content-Security-Policy estäisi.
 3. Pakolliset tiedostot: Cloudflare Pagesin _headers ja 404.html, security.txt, PGP-avain,
    jakokuva ja blogin RSS-syöte.
+4. CV-datan synkronointi: data/cv.yaml ja data/cv_en.yaml pitävät samat opintopisteet,
+   TryHackMe-luvut ja merkintöjen määrät.
 
 Ulkoisia linkkejä ei tarkisteta, koska niiden vastaukset vaihtelevat (esim.
 LinkedIn estää botit) ja tekisivät tarkistuksesta epäluotettavan.
 """
 
+import re
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
@@ -94,6 +97,94 @@ def resolve(site: Path, page: Path, url: str):
     return target.resolve(), parts.fragment
 
 
+def _parse_cv_summary(path: Path) -> dict:
+    """Lukee CV-YAML:sta synkronoinnin kannalta oleelliset rakenteet ilman ulkoisia riippuvuuksia."""
+    section = None
+    subsection = None
+    list_key = None
+    counts = {
+        "experience": 0,
+        "education": 0,
+        "tryhackme": 0,
+        "projects": 0,
+        "languages": 0,
+        "certificates": 0,
+    }
+    skill_counts = {}
+    progress = {}
+    thm_numbers = []
+
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        if not raw.strip() or raw.lstrip().startswith("#"):
+            continue
+        indent = len(raw) - len(raw.lstrip(" "))
+        stripped = raw.strip()
+
+        if indent == 0 and stripped.endswith(":"):
+            section = stripped[:-1]
+            subsection = None
+            list_key = None
+            continue
+
+        if section in counts and indent == 2 and stripped.startswith("- "):
+            counts[section] += 1
+        if section == "education" and indent == 6:
+            m = re.match(r"^(completed|total|as_of):\s*\"?([^\"]+)\"?$", stripped)
+            if m:
+                progress[m.group(1)] = m.group(2).strip()
+        if section == "tryhackme" and indent == 4 and stripped.startswith("value:"):
+            val = stripped.split(":", 1)[1].strip().strip('"')
+            thm_numbers.append(tuple(re.findall(r"\d+", val)))
+        if section == "skills":
+            if indent == 2 and stripped.endswith(":"):
+                subsection = stripped[:-1]
+                list_key = None
+            elif indent == 4 and stripped.endswith(":"):
+                list_key = stripped[:-1]
+                skill_counts[f"{subsection}.{list_key}"] = 0
+            elif indent == 6 and stripped.startswith("- ") and subsection and list_key:
+                skill_counts[f"{subsection}.{list_key}"] += 1
+
+    return {
+        "counts": counts,
+        "progress": progress,
+        "thm_numbers": thm_numbers,
+        "skill_counts": skill_counts,
+    }
+
+
+def check_cv_parity(repo_root: Path) -> list[str]:
+    """Varmistaa, että suomen- ja englanninkielisen CV:n luvut ja rakenne vastaavat toisiaan."""
+    fi_path = repo_root / "data" / "cv.yaml"
+    en_path = repo_root / "data" / "cv_en.yaml"
+    if not (fi_path.is_file() and en_path.is_file()):
+        return []
+
+    fi = _parse_cv_summary(fi_path)
+    en = _parse_cv_summary(en_path)
+    errors = []
+
+    if fi["progress"] != en["progress"]:
+        errors.append(
+            f"CV-synkronointi: opintopisteet eriävät (cv.yaml={fi['progress']}, cv_en.yaml={en['progress']})"
+        )
+    if fi["thm_numbers"] != en["thm_numbers"]:
+        errors.append(
+            f"CV-synkronointi: TryHackMe-luvut eriävät (cv.yaml={fi['thm_numbers']}, cv_en.yaml={en['thm_numbers']})"
+        )
+    for key, fi_count in fi["counts"].items():
+        en_count = en["counts"][key]
+        if fi_count != en_count:
+            errors.append(
+                f"CV-synkronointi: osion '{key}' merkintöjen määrä eriää (cv.yaml={fi_count}, cv_en.yaml={en_count})"
+            )
+    if fi["skill_counts"] != en["skill_counts"]:
+        errors.append(
+            f"CV-synkronointi: taitotagien määrät eriävät (cv.yaml={fi['skill_counts']}, cv_en.yaml={en['skill_counts']})"
+        )
+    return errors
+
+
 def main() -> int:
     site = Path(sys.argv[1] if len(sys.argv) > 1 else "public").resolve()
     if not site.is_dir():
@@ -107,6 +198,7 @@ def main() -> int:
         pages[html.resolve()] = parser
 
     errors = [f"puuttuva tiedosto: {name}" for name in REQUIRED_FILES if not (site / name).is_file()]
+    errors.extend(check_cv_parity(Path(__file__).resolve().parent.parent))
     for page, parser in pages.items():
         rel = page.relative_to(site)
         for problem in parser.problems:
