@@ -5,7 +5,7 @@
    tiedostoon, ja #ankkuri löytyy kohdesivulta.
 2. CSP-yhteensopivuus: sivuilla ei ole inline-tyylejä, inline-skriptejä eikä
    on*-tapahtumankäsittelijöitä, joita Content-Security-Policy estäisi.
-3. Pakolliset tiedostot: Cloudflare Pagesin _headers ja 404.html, security.txt, PGP-avain,
+3. Pakolliset tiedostot: Cloudflare Pagesin _headers ja 404.html, security.txt,
    jakokuva ja blogin RSS-syöte.
 4. CV-datan synkronointi: data/cv.yaml ja data/cv_en.yaml pitävät samat opintopisteet,
    TryHackMe-luvut ja merkintöjen määrät.
@@ -29,7 +29,6 @@ REQUIRED_FILES = [
     # Ilman 404.html:ää Cloudflare Pages palauttaa etusivun koodilla 200 kaikkiin polkuihin.
     "404.html",
     ".well-known/security.txt",
-    "pgp-key.asc",
     "og-image.png",
     "blogi/index.xml",
 ]
