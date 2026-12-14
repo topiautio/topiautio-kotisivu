@@ -81,9 +81,9 @@ education:
     date: "2025 – present"
     organisation: "JAMK University of Applied Sciences"
     progress:
-      completed: 69
+      completed: 86
       total: 240
-      as_of: "11/2026"
+      as_of: "12/2026"
     bullets:
       - "Specialisation: cybersecurity and network infrastructure"
       - "Strongest courses (5/5): Security Technologies, Computer Networks, Cybersecurity, Linux, Databases, Scripting, and Data Structures & Algorithms"

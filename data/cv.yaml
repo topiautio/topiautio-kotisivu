@@ -81,9 +81,9 @@ education:
     date: "2025 – nykyhetki"
     organisation: "Jyväskylän ammattikorkeakoulu (JAMK)"
     progress:
-      completed: 69
+      completed: 86
       total: 240
-      as_of: "11/2026"
+      as_of: "12/2026"
     bullets:
       - "Suuntautuminen: kyberturvallisuus ja verkkoinfrastruktuuri"
       - "Vahvimmat opintokokonaisuudet (5/5): Tietoturvateknologiat, Tietoverkot, Kyberturvallisuus, Linux, Tietokannat, Skriptaaminen sekä Tietorakenteet ja algoritmit"
