@@ -26,14 +26,14 @@ labels:
 summary:
   lead: "ICT-insinööriopiskelija (JAMK), jolla on"
   background: "vahva käytännön tausta"
-  background_tail: " Linux-järjestelmien ylläpidosta, kyberturvallisuudesta ja IT-tuesta. Kokemusta palvelinkonfiguroinnista varusmiespalveluksen erityistehtävässä sekä IT-lähituesta useissa harjoittelupaikoissa. Erityinen kiinnostus kyberturvallisuuden suuntaan —"
+  background_tail: " Linux-järjestelmien ylläpidosta, tietoverkoista, kyberturvallisuudesta ja IT-tuesta. Kokemusta palvelin- ja verkkokonfiguroinnista varusmiespalveluksen erityistehtävässä, käytännön palomuuri-, IDS/IPS-, SIEM- ja reitityslaboratorioista sekä IT-lähituesta. Erityinen painotus kyberturvallisuuteen ja verkkoihin —"
   tryhackme: "TryHackMe Top 2%"
   capability: "Capability Score 56/100"
   closing: " sekä neljä learning path -kokonaisuutta suoritettuina. Haen IT-alan kesätyö- tai harjoittelupaikkaa kesäksi 2027, jossa pääsen hyödyntämään ja kasvattamaan osaamistani käytännön tehtävissä."
 
 header:
   name: "Topi Autio"
-  title: "ICT Engineering Student & Cybersecurity Enthusiast"
+  title: "ICT-insinööriopiskelija · Kyberturvallisuus & Tietoverkot"
   location: "Jyväskylä"
   contacts:
     - label: "topi@topiautio.fi"
@@ -81,13 +81,14 @@ education:
     date: "2025 – nykyhetki"
     organisation: "Jyväskylän ammattikorkeakoulu (JAMK)"
     progress:
-      completed: 69
+      completed: 86
       total: 240
-      as_of: "11/2026"
+      as_of: "12/2026"
     bullets:
       - "Suuntautuminen: kyberturvallisuus ja verkkoinfrastruktuuri"
-      - "Vahvimmat opintokokonaisuudet: Linux, Tietoverkot, Kyberturvallisuus, Tietokannat, Skriptaaminen — kaikki arvosanalla 5/5"
-      - "Tietoturvateknologiat-labrat: OPNsense-palomuuri ja IPS, Linux-DMZ (Rocky Linux, web-palvelin, SSH, TLS), lokien keräys ja hälytyssäännöt Elastic SIEMillä, TLS-liikenteen purku ja analysointi Wiresharkissa"
+      - "Vahvimmat opintokokonaisuudet (5/5): Tietoturvateknologiat, Tietoverkot, Kyberturvallisuus, Linux, Tietokannat, Skriptaaminen sekä Tietorakenteet ja algoritmit"
+      - "Tietoturvateknologiat-labrat (9/9, 5/5): OPNsense-palomuuri ja Suricata IDS/IPS, Linux-DMZ (Rocky Linux), PKI ja mTLS-asiakasvarmenteet, ModSecurity WAF ja Squid-proxy, Elastic SIEM, Windows/Linux-auditointi (auditd), SSH-honeypot sekä TLS-liikenteen purku Wiresharkissa"
+      - "Tietoverkot-labrat (17/17, 5/5): VyOS-reitittimet ja verkkosegmentointi, VLAN (802.1Q), STP, IPv4-aliverkotus, OSPF, NAT, DNS/DHCP ja IPv6 (Dual-Stack)"
   - role: "Elektroniikka-asentaja, ICT-perustutkinto"
     date: "2020 – 2023"
     organisation: "Gradia Jyväskylä"
@@ -112,39 +113,50 @@ skills:
   cybersecurity:
     highlighted:
       - "Kyberturvallisuus"
+      - "IDS/IPS & WAF"
+      - "SIEM & lokianalyysi"
       - "Jr Penetration Tester"
-      - "Web Fundamentals"
     regular:
+      - "PKI & TLS/mTLS"
       - "OWASP Top 10"
+      - "Haavoittuvuusskannaus"
       - "Linux PrivEsc"
       - "Kryptologia"
       - "Riskienhallinta"
+      - "auditd & Event Log"
     tools:
-      - "Metasploit"
+      - "Suricata"
+      - "Elastic SIEM"
+      - "ModSecurity WAF"
+      - "Wireshark"
       - "Nmap"
       - "Burp Suite"
-      - "Wireshark"
+      - "Nikto"
+      - "Metasploit"
       - "SQLMap"
-      - "Elastic SIEM"
   infrastructure:
     highlighted:
       - "Linux"
-      - "Windows"
-      - "Docker"
-      - "Active Directory"
+      - "OPNsense"
+      - "Tietoverkot"
+      - "VLAN & OSPF"
       - "DNS"
       - "DHCP"
-      - "Tietoverkot"
+      - "Docker"
+      - "Active Directory"
     regular:
+      - "VyOS"
+      - "IPv6 (Dual-Stack)"
+      - "NAT & STP"
+      - "Verkkosegmentointi & DMZ"
+      - "Squid-proxy"
       - "Windows Server"
-      - "OSI-malli"
-      - "Lähiverkon suunnittelu"
-      - "OPNsense"
-      - "Palomuurit & IPS"
+      - "Windows"
       - "Samba"
+      - "Tailscale"
+      - "TrueNAS"
       - "VirtualBox"
       - "FOG"
-      - "Cisco Packet Tracer"
   databases:
     highlighted:
       - "SQL"

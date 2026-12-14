@@ -77,6 +77,5 @@ CHROME_BIN=/usr/bin/google-chrome node scripts/capture-site-screenshots.mjs publ
 - HTTP-tietoturvaotsakkeet (CSP, HSTS, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy) tulevat tiedostosta `/_headers`, jonka Hugo rakentaa pohjasta `layouts/index.headers`. CSP:n arvo on `config.toml`:n `contentSecurityPolicy`, ja sama arvo on myös sivujen meta-tagissa. Otsakkeisiin lisätään `frame-ancestors 'none'`, koska sitä ei voi antaa meta-tagissa.
 - Julkaisu tarvitsee GitHubin `cloudflare-pages`-ympäristöön salaisuuden `CLOUDFLARE_API_TOKEN` (Cloudflare-oikeus: Account · Cloudflare Pages · Edit) ja muuttujan `CLOUDFLARE_ACCOUNT_ID`. Julkaisu ajetaan vain mainista ja vasta, kun kaikki tarkistukset ovat menneet läpi.
 - `/.well-known/security.txt` luodaan jokaisessa buildissa pohjasta `assets/security.txt`. Sen `Expires`-päiväys on 11 kuukautta buildista, joten sivusto pitää julkaista uudelleen vähintään kerran vuodessa.
-- `static/pgp-key.asc` on Proton Mailin julkinen avain osoitteelle topi@topiautio.fi.
 - Jakokuva `static/og-image.png` (1200×630) luodaan tiedostosta `scripts/og-image.html`. Ohje on tiedoston alussa.
 - Sivujen otsikot, kuvaukset ja avainsanat ovat sisältötiedostojen front matterissa (`seoTitle`, `description`, `shareTitle`, `shareDescription`, `keywords`). Yhteinen `<head>` on tiedostossa `layouts/partials/head.html`.

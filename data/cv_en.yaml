@@ -26,14 +26,14 @@ labels:
 summary:
   lead: "ICT engineering student (JAMK) with"
   background: "solid hands-on experience"
-  background_tail: " in Linux system administration, cybersecurity and IT support. Configured servers in a specialist role during military service and provided on-site IT support in several internships. Particularly interested in cybersecurity —"
+  background_tail: " in Linux system administration, computer networks, cybersecurity and IT support. Experience configuring servers and networks in a specialist role during military service, hands-on firewall, IDS/IPS, SIEM and routing labs, and on-site IT support. Strong focus on cybersecurity and networking —"
   tryhackme: "TryHackMe Top 2%"
   capability: "Capability Score 56/100"
   closing: " and four learning paths completed. Looking for an IT summer job or internship for summer 2027 where I can put my skills to use and keep developing them in hands-on work."
 
 header:
   name: "Topi Autio"
-  title: "ICT Engineering Student & Cybersecurity Enthusiast"
+  title: "ICT Engineering Student · Cybersecurity & Networking"
   location: "Jyväskylä, Finland"
   contacts:
     - label: "topi@topiautio.fi"
@@ -81,13 +81,14 @@ education:
     date: "2025 – present"
     organisation: "JAMK University of Applied Sciences"
     progress:
-      completed: 69
+      completed: 86
       total: 240
-      as_of: "11/2026"
+      as_of: "12/2026"
     bullets:
       - "Specialisation: cybersecurity and network infrastructure"
-      - "Strongest courses: Linux, Computer Networks, Cybersecurity, Databases and Scripting, all graded 5/5"
-      - "Security Technologies labs: OPNsense firewall and IPS, Linux DMZ (Rocky Linux, web server, SSH, TLS), log collection and alert rules in Elastic SIEM, TLS traffic decryption and analysis in Wireshark"
+      - "Strongest courses (5/5): Security Technologies, Computer Networks, Cybersecurity, Linux, Databases, Scripting, and Data Structures & Algorithms"
+      - "Security Technologies labs (9/9, 5/5): OPNsense firewall and Suricata IDS/IPS, Linux DMZ (Rocky Linux), PKI and mTLS client certificates, ModSecurity WAF and Squid proxy, Elastic SIEM, Windows/Linux auditing (auditd), SSH honeypot, and TLS decryption in Wireshark"
+      - "Computer Networks labs (17/17, 5/5): VyOS routers and network segmentation, VLAN (802.1Q), STP, IPv4 subnetting, OSPF, NAT, DNS/DHCP, and IPv6 (Dual-Stack)"
   - role: "Electronics Technician, Vocational Qualification in ICT"
     date: "2020 – 2023"
     organisation: "Gradia Jyväskylä"
@@ -112,39 +113,50 @@ skills:
   cybersecurity:
     highlighted:
       - "Cybersecurity"
+      - "IDS/IPS & WAF"
+      - "SIEM & Log Analysis"
       - "Jr Penetration Tester"
-      - "Web Fundamentals"
     regular:
+      - "PKI & TLS/mTLS"
       - "OWASP Top 10"
+      - "Vulnerability Scanning"
       - "Linux PrivEsc"
       - "Cryptography"
-      - "Risk management"
+      - "Risk Management"
+      - "auditd & Event Log"
     tools:
-      - "Metasploit"
+      - "Suricata"
+      - "Elastic SIEM"
+      - "ModSecurity WAF"
+      - "Wireshark"
       - "Nmap"
       - "Burp Suite"
-      - "Wireshark"
+      - "Nikto"
+      - "Metasploit"
       - "SQLMap"
-      - "Elastic SIEM"
   infrastructure:
     highlighted:
       - "Linux"
-      - "Windows"
-      - "Docker"
-      - "Active Directory"
+      - "OPNsense"
+      - "Networking"
+      - "VLAN & OSPF"
       - "DNS"
       - "DHCP"
-      - "Networking"
+      - "Docker"
+      - "Active Directory"
     regular:
+      - "VyOS"
+      - "IPv6 (Dual-Stack)"
+      - "NAT & STP"
+      - "Network Segmentation & DMZ"
+      - "Squid Proxy"
       - "Windows Server"
-      - "OSI model"
-      - "LAN design"
-      - "OPNsense"
-      - "Firewalls & IPS"
+      - "Windows"
       - "Samba"
+      - "Tailscale"
+      - "TrueNAS"
       - "VirtualBox"
       - "FOG"
-      - "Cisco Packet Tracer"
   databases:
     highlighted:
       - "SQL"
