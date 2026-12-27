@@ -1,25 +1,5 @@
 /* Post-specific styles */
 
-/* Back button */
-.post-back {
-    margin-bottom: 1.5rem;
-}
-
-.post-back a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    color: var(--primary);
-    text-decoration: none;
-    font-size: 0.95rem;
-    transition: all 0.25s ease;
-}
-
-.post-back a:hover {
-    color: var(--primary-strong);
-    transform: translateX(-3px);
-}
-
 /* Blog post article container */
 .blog-post {
     padding: clamp(1.5rem, 3vw, 2rem);
@@ -396,14 +376,14 @@ a.cite::after {
     color: var(--primary);
 }
 .toc {
-    position: static !important;
+    position: static;
     background: var(--surface-strong);
     border: 1px solid var(--border);
     border-radius: 0.6rem;
     padding: 1.1rem 1.4rem;
     margin: 1.5rem 0 2rem;
-    backdrop-filter: none !important;
-    box-shadow: none !important;
+    backdrop-filter: none;
+    box-shadow: none;
 }
 .post-content ul,
 .post-content ol {
@@ -433,7 +413,6 @@ a.cite::after {
 }
 .post-content {
     overflow-wrap: break-word;
-    word-wrap: break-word;
 }
 .toc-title {
     font-weight: 600;

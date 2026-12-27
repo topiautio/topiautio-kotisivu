@@ -1,5 +1,12 @@
 {{- $page := .page -}}
 {{- $description := .description -}}
+{{- $isEn := eq ($page.Params.pageLang | default "fi") "en" -}}
+{{- $jobTitle := cond $isEn "ICT Engineering Student" "ICT-insinööriopiskelija" -}}
+{{- $university := cond $isEn "JAMK University of Applied Sciences" "Jyväskylän ammattikorkeakoulu" -}}
+{{- $knowsAbout := cond $isEn
+    (slice "Linux" "Windows Server" "Active Directory" "Computer Networks" "IT Support" "System Administration" "Cybersecurity")
+    (slice "Linux" "Windows Server" "Active Directory" "Tietoverkot" "IT-tuki" "Järjestelmähallinta" "Kyberturvallisuus")
+-}}
 <script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -7,7 +14,7 @@
     "name": {{ site.Params.author | jsonify | safeJS }},
     "url": {{ $page.Permalink | jsonify | safeJS }},
     "email": {{ site.Params.email | jsonify | safeJS }},
-    "jobTitle": "ICT-insinööriopiskelija",
+    "jobTitle": {{ $jobTitle | jsonify | safeJS }},
     "description": {{ $description | jsonify | safeJS }},
     "address": {
         "@type": "PostalAddress",
@@ -16,17 +23,9 @@
     },
     "affiliation": {
         "@type": "CollegeOrUniversity",
-        "name": "Jyväskylän ammattikorkeakoulu"
+        "name": {{ $university | jsonify | safeJS }}
     },
-    "knowsAbout": [
-        "Linux",
-        "Windows Server",
-        "Active Directory",
-        "Tietoverkot",
-        "IT-tuki",
-        "Järjestelmähallinta",
-        "Kyberturvallisuus"
-    ],
+    "knowsAbout": {{ $knowsAbout | jsonify | safeJS }},
     "sameAs": [
         {{ site.Params.linkedin | jsonify | safeJS }},
         {{ site.Params.github | jsonify | safeJS }},

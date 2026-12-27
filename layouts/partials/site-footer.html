@@ -5,7 +5,10 @@
         <h2>{{ .heading }}</h2>
     </div>
     <div class="footer-links">
-        <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>
+        <div class="email-row">
+            <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>
+            <button type="button" class="copy-email" data-copy-email="{{ site.Params.email }}" aria-label="Kopioi sähköpostiosoite {{ site.Params.email }}">Kopioi</button>
+        </div>
         <a href="{{ site.Params.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
         <a href="{{ site.Params.github }}" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
     </div>

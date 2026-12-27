@@ -371,16 +371,193 @@ body {
 }
 
 /* PRINT */
+@page {
+  size: A4;
+  margin: 11mm 13mm;
+}
+
 @media print {
-  body { background: white; }
-  .page { padding: 20px 24px; max-width: 100%; }
-  .top-nav { display: none; }
+  body {
+    background: white;
+    font-size: 12.5px;
+    line-height: 1.45;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page {
+    padding: 0;
+    max-width: 100%;
+  }
+
+  .top-nav {
+    display: none;
+  }
+
+  .header {
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    gap: 16px;
+  }
+
+  .name {
+    font-size: 38px;
+  }
+
+  .title-tag {
+    font-size: 10px;
+    margin-top: 4px;
+  }
+
+  .contacts {
+    gap: 2px;
+  }
+
+  .contacts a,
+  .contacts span {
+    font-size: 10.5px;
+  }
+
+  .summary {
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
   /* Firefox ei katkaise grid-riviä sivun keskeltä vaan siirtää koko
      kaksipalstaisen osion seuraavalle sivulle. Floatit katkeavat
      sivujen välillä kaikissa selaimissa. */
-  .two-col { display: flow-root; }
-  .two-col > .main { float: left; width: calc(100% - 300px); }
-  .two-col > .sidebar { float: right; width: 260px; }
+  .two-col {
+    display: flow-root;
+  }
+
+  .two-col > .main {
+    float: left;
+    width: calc(100% - 262px);
+  }
+
+  .two-col > .sidebar {
+    float: right;
+    width: 240px;
+  }
+
+  .section {
+    margin-bottom: 16px;
+  }
+
+  .section:last-child {
+    margin-bottom: 0;
+  }
+
+  .section-title {
+    font-size: 9.5px;
+    margin-bottom: 9px;
+    padding-bottom: 4px;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .entry {
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    break-inside: avoid;
+  }
+
+  .entry-role {
+    font-size: 13px;
+  }
+
+  .entry-org {
+    font-size: 11.5px;
+    margin-bottom: 5px;
+  }
+
+  .entry-bullets {
+    gap: 3px;
+  }
+
+  .entry-bullets li {
+    font-size: 11.8px;
+    line-height: 1.45;
+  }
+
+  .achievement {
+    padding: 4px 8px;
+    font-size: 11.5px;
+    margin-top: 5px;
+    margin-bottom: 4px;
+  }
+
+  .thm-badge {
+    padding: 10px 12px;
+    margin-bottom: 14px;
+    break-inside: avoid;
+  }
+
+  .thm-stat {
+    font-size: 11px;
+    margin-bottom: 2px;
+  }
+
+  .sidebar .section {
+    break-inside: avoid;
+  }
+
+  .skill-group {
+    margin-bottom: 10px;
+  }
+
+  .skill-group:last-child {
+    margin-bottom: 0;
+  }
+
+  .skill-group-spaced {
+    margin-top: 8px;
+  }
+
+  .skill-group-title {
+    margin-bottom: 5px;
+  }
+
+  .tags {
+    gap: 4px;
+  }
+
+  .tag {
+    padding: 2px 6px;
+    font-size: 10px;
+  }
+
+  .project-item {
+    margin-bottom: 8px;
+  }
+
+  .project-item:last-child {
+    margin-bottom: 0;
+  }
+
+  .project-name {
+    font-size: 12px;
+  }
+
+  .project-desc {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .lang-row {
+    padding: 3px 0;
+    font-size: 11.5px;
+  }
+
+  .cert-list {
+    gap: 3px;
+  }
+
+  .cert-list li {
+    font-size: 11.5px;
+  }
 }
 
 .skill-group-spaced { margin-top: 10px; }
