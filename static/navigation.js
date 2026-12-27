@@ -18,3 +18,25 @@ document.querySelectorAll(".mobile-nav").forEach((menu) => {
         }
     });
 });
+
+document.querySelectorAll("[data-copy-email]").forEach((button) => {
+    let resetTimer = null;
+    const defaultLabel = button.textContent.trim();
+
+    button.addEventListener("click", async () => {
+        const email = button.getAttribute("data-copy-email");
+        if (!email || !navigator.clipboard) return;
+        try {
+            await navigator.clipboard.writeText(email);
+            button.textContent = "Kopioitu";
+            button.dataset.copied = "true";
+            clearTimeout(resetTimer);
+            resetTimer = window.setTimeout(() => {
+                button.textContent = defaultLabel;
+                delete button.dataset.copied;
+            }, 2000);
+        } catch {
+            // Selain esti leikepöydän käytön; mailto-linkki jää käyttöön.
+        }
+    });
+});

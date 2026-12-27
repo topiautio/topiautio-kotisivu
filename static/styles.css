@@ -45,7 +45,9 @@ a {
     color: inherit;
 }
 
-a:focus-visible {
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
     outline: 2px solid var(--primary);
     outline-offset: 4px;
 }
@@ -391,13 +393,43 @@ main {
     font-size: 0.86rem;
 }
 
-.availability-card > a {
-    display: inline-block;
+.availability-card .email-row {
     margin-top: 1.25rem;
+}
+
+.email-row {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.availability-card .email-row a {
     color: var(--primary-soft);
     font-family: var(--mono);
     font-size: 0.82rem;
     text-decoration: none;
+}
+
+.copy-email {
+    padding: 0.28rem 0.55rem;
+    color: var(--primary-soft);
+    background: rgba(116, 198, 157, 0.08);
+    border: 1px solid var(--border-strong);
+    border-radius: 0.25rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.copy-email:hover,
+.copy-email[data-copied="true"] {
+    color: var(--bg-deep);
+    background: var(--primary);
+    border-color: var(--primary);
 }
 
 .section {
@@ -730,6 +762,11 @@ footer h2 {
     color: var(--text-muted);
 }
 
+.latest-posts {
+    display: grid;
+    gap: 1rem;
+}
+
 .latest-post {
     display: grid;
     grid-template-columns: 1fr auto;
@@ -976,7 +1013,12 @@ p a {
         gap: 0.6rem;
     }
 
-    .latest-post {
+    .latest-posts {
+    display: grid;
+    gap: 1rem;
+}
+
+.latest-post {
         grid-template-columns: 1fr;
     }
 

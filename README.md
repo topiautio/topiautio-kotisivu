@@ -65,6 +65,7 @@ scripts/build-site.sh
 npm ci --ignore-scripts                                   # pa11y-ci ja puppeteer
 python3 scripts/check-site.py public                      # sisäiset linkit, CSP-yhteensopivuus, pakolliset tiedostot
 CHROME_BIN=/usr/bin/google-chrome scripts/check-accessibility.sh public     # WCAG 2 AA (pa11y-ci)
+CHROME_BIN=/usr/bin/google-chrome node scripts/check-cv-print.mjs public    # CV:n tulostuspituus (enintään 2 A4-sivua)
 CHROME_BIN=/usr/bin/google-chrome node scripts/capture-site-screenshots.mjs public screenshots
 ```
 

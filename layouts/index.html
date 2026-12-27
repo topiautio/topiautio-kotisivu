@@ -10,6 +10,12 @@
 {{ end }}
 
 {{ define "body" }}
+{{- $thmRank := "" -}}
+{{- $thmRooms := "" -}}
+{{- range hugo.Data.cv.tryhackme -}}
+    {{- if eq .label "Sijoitus" }}{{ $thmRank = .value }}{{ end -}}
+    {{- if eq .label "Huoneita suoritettu" }}{{ $thmRooms = .value }}{{ end -}}
+{{- end -}}
 <body>
     <a class="skip-link" href="#sisalto">Siirry sisältöön</a>
 
@@ -55,7 +61,10 @@
                             <dd>Kesätyö tai harjoittelu</dd>
                         </div>
                     </dl>
-                    <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }} <span aria-hidden="true">↗</span></a>
+                    <div class="email-row">
+                        <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }} <span aria-hidden="true">↗</span></a>
+                        <button type="button" class="copy-email" data-copy-email="{{ site.Params.email }}" aria-label="Kopioi sähköpostiosoite {{ site.Params.email }}">Kopioi</button>
+                    </div>
                 </aside>
             </header>
 
@@ -78,7 +87,7 @@
                     <article>
                         <p class="skill-number">03</p>
                         <h3>Kyberturvallisuus</h3>
-                        <p>TryHackMe Top 2 %, Suricata IDS/IPS, Elastic SIEM, ModSecurity WAF, Nmap, Wireshark ja Burp Suite.</p>
+                        <p>TryHackMe {{ $thmRank }}, Suricata IDS/IPS, Elastic SIEM, ModSecurity WAF, Nmap, Wireshark ja Burp Suite.</p>
                     </article>
                 </div>
             </section>
@@ -149,7 +158,7 @@
                         </div>
                         <div class="project-body">
                             <h3>TryHackMe ja käytännön tietoturva</h3>
-                            <p>Yli 170 suoritettua huonetta ja neljä learning path -kokonaisuutta. Harjoittelen erityisesti web-testausta, Linuxia ja verkkojen tutkimista.</p>
+                            <p>{{ $thmRooms }} suoritettua huonetta ({{ $thmRank }}) ja neljä learning path -kokonaisuutta. Harjoittelen erityisesti web-testausta, Linuxia ja verkkojen tutkimista.</p>
                             <ul class="tag-list">
                                 <li>Nmap</li><li>Burp Suite</li><li>Wireshark</li><li>Metasploit</li>
                             </ul>
@@ -221,21 +230,23 @@
                 <div class="section-heading section-heading-row">
                     <div>
                         <p class="section-index">04 / KIRJOITUKSET</p>
-                        <h2 id="blogi-title">Viimeisin blogista</h2>
+                        <h2 id="blogi-title">Viimeisimmät blogista</h2>
                     </div>
                     <a class="text-link" href="{{ "blogi/" | relURL }}">Kaikki kirjoitukset <span aria-hidden="true">→</span></a>
                 </div>
 
-                {{- range first 1 (where site.RegularPages.ByDate.Reverse "Section" "blogi") }}
-                <article class="latest-post">
-                    <div>
-                        <p class="post-kicker">{{ .Date | time.Format "02.01.2006" }} · {{ .Params.readingTime }}</p>
-                        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-                        <p>{{ .Summary }}</p>
-                    </div>
-                    <a class="post-arrow" href="{{ .RelPermalink }}" aria-label="Lue kirjoitus: {{ .Title }}">↗</a>
-                </article>
-                {{- end }}
+                <div class="latest-posts">
+                    {{- range first 3 (where site.RegularPages.ByDate.Reverse "Section" "blogi") }}
+                    <article class="latest-post">
+                        <div>
+                            <p class="post-kicker">{{ .Date | time.Format "02.01.2006" }} · {{ .Params.readingTime }}</p>
+                            <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+                            <p>{{ .Summary }}</p>
+                        </div>
+                        <a class="post-arrow" href="{{ .RelPermalink }}" aria-label="Lue kirjoitus: {{ .Title }}">↗</a>
+                    </article>
+                    {{- end }}
+                </div>
             </section>
 
             <section class="section about-section" id="harrastukset" aria-labelledby="muuta-title">

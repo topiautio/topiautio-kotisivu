@@ -81,12 +81,12 @@ education:
     date: "2025 – present"
     organisation: "JAMK University of Applied Sciences"
     progress:
-      completed: 86
+      completed: 94
       total: 240
       as_of: "12/2026"
     bullets:
       - "Specialisation: cybersecurity and network infrastructure"
-      - "Strongest courses (5/5): Security Technologies, Computer Networks, Cybersecurity, Linux, Databases, Scripting, and Data Structures & Algorithms"
+      - "Strongest courses (5/5): Security Technologies, Computer Networks, Cybersecurity, Linux, Windows, Scripting, Databases, Frontend Programming, and Data Analytics & AI"
       - "Security Technologies labs (9/9, 5/5): OPNsense firewall and Suricata IDS/IPS, Linux DMZ (Rocky Linux), PKI and mTLS client certificates, ModSecurity WAF and Squid proxy, Elastic SIEM, Windows/Linux auditing (auditd), SSH honeypot, and TLS decryption in Wireshark"
       - "Computer Networks labs (17/17, 5/5): VyOS routers and network segmentation, VLAN (802.1Q), STP, IPv4 subnetting, OSPF, NAT, DNS/DHCP, and IPv6 (Dual-Stack)"
   - role: "Electronics Technician, Vocational Qualification in ICT"

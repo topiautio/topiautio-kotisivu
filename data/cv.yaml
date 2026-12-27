@@ -81,12 +81,12 @@ education:
     date: "2025 – nykyhetki"
     organisation: "Jyväskylän ammattikorkeakoulu (JAMK)"
     progress:
-      completed: 86
+      completed: 94
       total: 240
       as_of: "12/2026"
     bullets:
       - "Suuntautuminen: kyberturvallisuus ja verkkoinfrastruktuuri"
-      - "Vahvimmat opintokokonaisuudet (5/5): Tietoturvateknologiat, Tietoverkot, Kyberturvallisuus, Linux, Tietokannat, Skriptaaminen sekä Tietorakenteet ja algoritmit"
+      - "Vahvimmat opintokokonaisuudet (5/5): Tietoturvateknologiat, Tietoverkot, Kyberturvallisuus, Linux, Windows, Skriptaaminen, Tietokannat, Frontend-ohjelmointi sekä Data-analytiikka ja tekoäly"
       - "Tietoturvateknologiat-labrat (9/9, 5/5): OPNsense-palomuuri ja Suricata IDS/IPS, Linux-DMZ (Rocky Linux), PKI ja mTLS-asiakasvarmenteet, ModSecurity WAF ja Squid-proxy, Elastic SIEM, Windows/Linux-auditointi (auditd), SSH-honeypot sekä TLS-liikenteen purku Wiresharkissa"
       - "Tietoverkot-labrat (17/17, 5/5): VyOS-reitittimet ja verkkosegmentointi, VLAN (802.1Q), STP, IPv4-aliverkotus, OSPF, NAT, DNS/DHCP ja IPv6 (Dual-Stack)"
   - role: "Elektroniikka-asentaja, ICT-perustutkinto"

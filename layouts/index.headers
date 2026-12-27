@@ -13,6 +13,12 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Cross-Origin-Opener-Policy: same-origin
 
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/kuvat/*
+  Cache-Control: public, max-age=2592000
+
 # pages.dev-osoite on vain tekninen julkaisuosoite: pidetään se pois hakukoneista.
 https://{{ site.Params.pagesProject }}.pages.dev/*
   X-Robots-Tag: noindex

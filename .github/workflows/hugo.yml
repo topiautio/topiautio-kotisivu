@@ -66,6 +66,10 @@ jobs:
         run: |
           export CHROME_BIN="$(command -v google-chrome)"
           scripts/check-accessibility.sh public
+      - name: Check CV print length (max 2 pages)
+        run: |
+          export CHROME_BIN="$(command -v google-chrome)"
+          node scripts/check-cv-print.mjs public
       - name: Capture site screenshots
         if: github.event_name == 'pull_request'
         run: |
