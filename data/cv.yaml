@@ -61,8 +61,8 @@ experience:
     date: "10/2023 – 12/2023"
     organisation: "Keuruun kaupunki / Kunnallistekniikka"
     bullets:
-      - "Kenttäkartoitus ja kaupunki-infrastruktuurin dokumentointi paikkatietojärjestelmään (ArcGIS Pro)"
-      - "Päivitti viheralueiden rajaukset digitaaliseen muotoon ja laati selkeät käyttöohjeet henkilöstölle"
+      - "Kenttäkartoitus ja kaupunki-infrastruktuurin dokumentointi kaupungin paikkatietojärjestelmään"
+      - "Päivitti viheralueiden rajauksia ArcGIS Prolla ja laati selkeät käyttöohjeet henkilöstölle"
   - role: "Lähitukihenkilö (Harjoittelija)"
     date: "08/2022 – 09/2022"
     organisation: "Istekki Oy · Jyväskylä"
